@@ -37,7 +37,7 @@ namespace NzbDrone.Common.Instrumentation
             new(@"""Name""\s*:\s*""[^""]*(username|password)""\s*,\s*""Value""\s*:\s*""(?<secret>[^""]+?)""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
 
             // Sabnzbd
-            new(@"""[^""]*(username|password|api_?key|nzb_key)""\s*:\s*""(?<secret>[^""]+?)""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            new(@"\\?""[^""]*?(username|password|api_?key|nzb_key)\\?""\s*:\s*\\?""(?<secret>[^""]+?)\\?""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
             new(@"""email_(account|to|from|pwd)""\s*:\s*""(?<secret>[^""]+?)""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
 
             // uTorrent
@@ -58,7 +58,7 @@ namespace NzbDrone.Common.Instrumentation
             // Indexer Responses
             new(@"(?:avistaz|exoticaz|cinemaz|privatehd)\.[a-z]{2,3}/rss/download/(?<secret>[^&=]+?)/(?<secret>[^&=]+?)\.torrent", RegexOptions.Compiled | RegexOptions.IgnoreCase),
             new(@"(?:animebytes)\.[a-z]{2,3}/torrent/[0-9]+/download/(?<secret>[^&=]+?)[""]", RegexOptions.Compiled | RegexOptions.IgnoreCase),
-            new(@"""(info_hash|token|((pass|rss)[- _]?key))"":""(?<secret>[^&=]+?)""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
+            new(@"\\?""(info_hash|token|((pass|rss)[- _]?key))\\?"":\\?""(?<secret>[^&=]+?)\\?""", RegexOptions.Compiled | RegexOptions.IgnoreCase),
 
             // Applications
             new(@"""name"":""apikey"",""value"":""(?<secret>[^&=]+?)""", RegexOptions.Compiled | RegexOptions.IgnoreCase),

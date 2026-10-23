@@ -48,6 +48,9 @@ namespace NzbDrone.Common.Test.InstrumentationTests
         [TestCase(@"{""rsskey"":""2b51db35e1910123321025a12b9933d2""}")]
         [TestCase(@"{""passkey"":""2b51db35e1910123321025a12b9933d2""}")]
 
+        // hdbits request in an escaped (CLEF) log line
+        [TestCase(@"{""@m"":""Downloading Feed https://hdbits.org/api/torrents: {\""username\"":\""mySecret\"",\""passkey\"":\""2b51db35e1910123321025a12b9933d2\"",\""limit\"":100}""}")]
+
         // nzbgeek & usenet response
         [TestCase(@"<guid isPermaLink=""true"">https://api.nzbgeek.info/api?t=details&amp;id=2b51db35e1910123321025a12b9933d2&amp;apikey=2b51db35e1910123321025a12b9933d2</guid>")]
 

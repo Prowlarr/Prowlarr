@@ -24,7 +24,6 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
         private readonly ICached<string> _cache;
         private readonly ICached<Dictionary<string, string>> _cookieCache;
 
-        // How long solved Cloudflare cookies are reused before solving again. They are also dropped as soon as Cloudflare rejects them.
         private static readonly TimeSpan SolvedCookieLifetime = TimeSpan.FromMinutes(30);
 
         public FlareSolverr(IHttpProxySettingsProvider proxySettingsProvider, IProwlarrCloudRequestBuilder cloudRequestBuilder, IHttpClient httpClient, Logger logger, ILocalizationService localizationService, ICacheManager cacheManager)
@@ -48,8 +47,7 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
                 request.Headers.UserAgent = _cache.Find(request.Url.Host);
             }
 
-            // Reuse the cookies from the last solve (cf_clearance is tied to the user-agent it was issued for),
-            // so we don't hit the Cloudflare challenge and re-solve on every request.
+            // cf_clearance is tied to the user-agent it was issued for
             var solvedCookies = _cookieCache.Find(request.Url.Host);
 
             if (solvedCookies != null && request.Headers.UserAgent == _cache.Find(request.Url.Host))
@@ -71,7 +69,6 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
                 return response;
             }
 
-            // Cloudflare rejected the request, so any cookies we cached for this host are stale.
             _cookieCache.Remove(response.Request.Url.Host);
 
             var flaresolverrResponse = _httpClient.Execute(GenerateFlareSolverrRequest(response.Request));
@@ -96,24 +93,12 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 
             InjectCookies(newRequest, result);
 
-            _cookieCache.Set(response.Request.Url.Host, ToCookieDictionary(result.Solution.Cookies), SolvedCookieLifetime);
+            _cookieCache.Set(response.Request.Url.Host, result.Solution.Cookies.DistinctBy(c => c.Name).ToDictionary(c => c.Name, c => c.Value), SolvedCookieLifetime);
 
             //Request again with User-Agent and Cookies from Flaresolverr
             var finalResponse = _httpClient.Execute(newRequest);
 
             return finalResponse;
-        }
-
-        private static Dictionary<string, string> ToCookieDictionary(IReadOnlyCollection<Cookie> cookies)
-        {
-            var result = new Dictionary<string, string>();
-
-            foreach (var cookie in cookies)
-            {
-                result[cookie.Name] = cookie.Value;
-            }
-
-            return result;
         }
 
         private void InjectCookies(HttpRequest request, FlareSolverrResponse flareSolverrResponse)

@@ -103,6 +103,20 @@ namespace NzbDrone.Core.Test.IndexerProxyTests
         }
 
         [Test]
+        public void should_drop_cached_cookies_on_a_forbidden_response_that_is_not_recognised_as_cloudflare()
+        {
+            Subject.PostResponse(CloudflareChallenge(new HttpRequest("https://indexer.example/search")));
+
+            var request = Subject.PreRequest(new HttpRequest("https://indexer.example/search"));
+            var forbidden = new HttpResponse(request, new HttpHeader(), new CookieCollection(), "denied", 0, HttpStatusCode.Forbidden);
+
+            Subject.PostResponse(forbidden).Should().BeSameAs(forbidden);
+
+            Subject.PreRequest(new HttpRequest("https://indexer.example/search")).Cookies.Should().NotContainKey("cf_clearance");
+            _solveCount.Should().Be(1);
+        }
+
+        [Test]
         public void should_not_solve_again_when_cloudflare_does_not_challenge()
         {
             Subject.PostResponse(CloudflareChallenge(new HttpRequest("https://indexer.example/search")));

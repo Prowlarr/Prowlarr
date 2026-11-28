@@ -63,6 +63,12 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 
         public override HttpResponse PostResponse(HttpResponse response)
         {
+            // Cached cookies may be stale even when the block page isn't recognised as Cloudflare's
+            if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.ServiceUnavailable)
+            {
+                _cookieCache.Remove(response.Request.Url.Host);
+            }
+
             if (!CloudFlareDetectionService.IsCloudflareProtected(response))
             {
                 _logger.Debug("CF Protection not detected, returning original response");

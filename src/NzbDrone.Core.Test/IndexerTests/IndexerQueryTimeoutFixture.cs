@@ -34,6 +34,7 @@ namespace NzbDrone.Core.Test.IndexerTests
 
             var caps = new IndexerCapabilities();
             caps.Categories.AddCategoryMapping(2000, NewznabStandardCategory.Movies, "Movies");
+            caps.Categories.AddCategoryMapping(5000, NewznabStandardCategory.TV, "TV");
 
             Mocker.GetMock<INewznabCapabilitiesProvider>()
                 .Setup(v => v.GetCapabilities(It.IsAny<NewznabSettings>(), It.IsAny<IndexerDefinition>()))

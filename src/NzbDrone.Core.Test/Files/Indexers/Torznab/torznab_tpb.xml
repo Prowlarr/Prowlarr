@@ -28,6 +28,7 @@
       <torznab:attr name="infohash" value="9fb267cff5ae5603f07a347676ec3bf3e35f75e1" />
       <torznab:attr name="minimumratio" value="1" />
       <torznab:attr name="minimumseedtime" value="172800" />
+      <torznab:attr name="category" value="5000" />
     </item>
     <item>
       <title>Series Title S05E03 WEBRip XviD-FUM[ettv]</title>
@@ -44,6 +45,7 @@
       <torznab:attr name="infohash" value="c1f9f6bade11a4c46028b118053452460ab94be1" />
       <torznab:attr name="minimumratio" value="1" />
       <torznab:attr name="minimumseedtime" value="172800" />
+      <torznab:attr name="category" value="5000" />
     </item>
     <item>
       <title>Series Title S05E01 HDTV x264-Xclusive</title>
@@ -60,6 +62,7 @@
       <torznab:attr name="infohash" value="fd8b1062af0d8c2426cb4d180b86815ffa91b479" />
       <torznab:attr name="minimumratio" value="1" />
       <torznab:attr name="minimumseedtime" value="172800" />
+      <torznab:attr name="category" value="5000" />
     </item>
     <item>
       <title>Series Title S05E04 WEBRip XviD-FUM[ettv]</title>
@@ -76,6 +79,7 @@
       <torznab:attr name="infohash" value="30abe6b5816c758d327672a0fa58ff2b055ad3fe" />
       <torznab:attr name="minimumratio" value="1" />
       <torznab:attr name="minimumseedtime" value="172800" />
+      <torznab:attr name="category" value="5000" />
     </item>
     <item>
       <title>Series.Title.S03E19.HDTV.x264-LOL[ettv]</title>
@@ -92,6 +96,7 @@
       <torznab:attr name="infohash" value="53896c2a6391a69a672041139e023c018c0f4aff" />
       <torznab:attr name="minimumratio" value="1" />
       <torznab:attr name="minimumseedtime" value="172800" />
+      <torznab:attr name="category" value="5000" />
     </item>
   </channel>
 </rss>

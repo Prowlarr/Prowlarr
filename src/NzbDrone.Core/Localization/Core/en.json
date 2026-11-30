@@ -430,6 +430,8 @@
   "IndexerSettingsGrabLimitHelpText": "The number of max grabs as specified by the respective unit that {appName} will allow to the site",
   "IndexerSettingsLimitsUnit": "Limits Unit",
   "IndexerSettingsLimitsUnitHelpText": "The unit of time for counting limits per indexer",
+  "IndexerSettingsMultiLanguageRelease": "Multi Languages",
+  "IndexerSettingsMultiLanguageReleaseHelpText": "What languages are normally in a multi release on this indexer?",
   "IndexerSettingsPackSeedTime": "Pack Seed Time",
   "IndexerSettingsPackSeedTimeIndexerHelpText": "The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default",
   "IndexerSettingsPasskey": "Pass Key",

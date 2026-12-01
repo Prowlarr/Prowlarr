@@ -123,7 +123,29 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
             //Request again with User-Agent and Cookies from Flaresolverr
             var finalResponse = _httpClient.Execute(newRequest);
 
+            // Some origins reject the replay even though Cloudflare accepted the
+            // clearance, either because the replay does not look like the browser or
+            // because the origin blocks the client. The solver already holds the page,
+            // so use it rather than failing the search on the replay alone.
+            if (finalResponse.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.ServiceUnavailable &&
+                result.Solution.Response.IsNotNullOrWhiteSpace())
+            {
+                _logger.Debug("Replay of {0} answered {1}, returning the FlareSolverr-solved page", response.Request.Url, finalResponse.StatusCode);
+
+                return SolvedResponse(response.Request, result.Solution);
+            }
+
             return finalResponse;
+        }
+
+        private static HttpResponse SolvedResponse(HttpRequest request, Solution solution)
+        {
+            var headers = new HttpHeader();
+            headers.ContentType = solution.Headers?.ContentType.IsNotNullOrWhiteSpace() == true
+                ? solution.Headers.ContentType
+                : "text/html";
+
+            return new HttpResponse(request, headers, new CookieCollection(), solution.Response);
         }
 
         private void InjectCookies(HttpRequest request, FlareSolverrResponse flareSolverrResponse)

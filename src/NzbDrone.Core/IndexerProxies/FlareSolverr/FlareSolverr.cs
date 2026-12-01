@@ -28,13 +28,17 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
         private static readonly ConcurrentDictionary<string, SemaphoreSlim> SolveLocks = new(StringComparer.OrdinalIgnoreCase);
 
         private readonly IHttpProxySettingsProvider _proxySettingsProvider;
-        private readonly ICached<string> _cache;
+        private readonly ICached<SolvedIdentity> _identity;
+
+        // cf_clearance is short lived and bound to the browser that solved it. Keep
+        // the identity for half an hour; a stale one only costs another solve.
+        private static readonly TimeSpan IdentityLifetime = TimeSpan.FromMinutes(30);
 
         public FlareSolverr(IHttpProxySettingsProvider proxySettingsProvider, IProwlarrCloudRequestBuilder cloudRequestBuilder, IHttpClient httpClient, Logger logger, ILocalizationService localizationService, ICacheManager cacheManager)
             : base(cloudRequestBuilder, httpClient, logger, localizationService)
         {
             _proxySettingsProvider = proxySettingsProvider;
-            _cache = cacheManager.GetCache<string>(typeof(string), "UserAgent");
+            _identity = cacheManager.GetCache<SolvedIdentity>(typeof(FlareSolverr), "SolvedIdentity");
         }
 
         public override string Name => "FlareSolverr";
@@ -44,10 +48,22 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
             //Try original request first, ignore errors, detect CF in post response
             request.SuppressHttpError = true;
 
-            //Inject UA if not present
-            if (_cache.Find(request.Url.Host).IsNotNullOrWhiteSpace() && request.Headers.UserAgent.IsNullOrWhiteSpace())
+            // Reuse the browser that solved this host, so the next request does not
+            // have to be solved again. The user agent and the cookies belong
+            // together: a request that sends its own user agent still gets solved.
+            var identity = _identity.Find(request.Url.Host);
+
+            if (identity != null && request.Headers.UserAgent.IsNullOrWhiteSpace())
             {
-                request.Headers.UserAgent = _cache.Find(request.Url.Host);
+                if (identity.UserAgent.IsNotNullOrWhiteSpace())
+                {
+                    request.Headers.UserAgent = identity.UserAgent;
+                }
+
+                foreach (var cookie in identity.Cookies)
+                {
+                    request.Cookies[cookie.Name] = cookie.Value;
+                }
             }
 
             return request;
@@ -92,8 +108,14 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 
             var newRequest = response.Request;
 
-            //Cache the user-agent so we can inject it in next request to avoid re-solve
-            _cache.Set(response.Request.Url.Host, result.Solution.UserAgent);
+            // Keep the solved identity so the next request for this host starts with
+            // the browser's user agent and cookies instead of being challenged again.
+            _identity.Set(response.Request.Url.Host, new SolvedIdentity
+            {
+                UserAgent = result.Solution.UserAgent,
+                Cookies = result.Solution.Cookies
+            }, IdentityLifetime);
+
             newRequest.Headers.UserAgent = result.Solution.UserAgent;
 
             InjectCookies(newRequest, result);
@@ -289,6 +311,12 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
             public long EndTimestamp { get; set; }
             public string Version { get; set; }
             public Solution Solution { get; set; }
+        }
+
+        private class SolvedIdentity
+        {
+            public string UserAgent { get; set; }
+            public IReadOnlyCollection<Cookie> Cookies { get; set; }
         }
 
         private class Solution

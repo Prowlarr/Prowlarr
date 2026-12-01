@@ -429,6 +429,8 @@ namespace NzbDrone.Core.Indexers.Definitions
                 releaseInfos.Add(release);
             }
 
+            CookiesUpdater?.Invoke(indexerResponse.HttpResponse.GetCookies(), DateTime.Now.AddDays(30));
+
             return releaseInfos.ToArray();
         }
 

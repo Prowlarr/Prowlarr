@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Threading;
 using FluentValidation.Results;
 using Newtonsoft.Json;
 using NLog;
@@ -20,6 +22,11 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
 {
     public class FlareSolverr : HttpIndexerProxyBase<FlareSolverrSettings>
     {
+        // A host that is being solved by one indexer must not be solved again by a
+        // second search for the same host. FlareSolverr starts a browser per solve,
+        // so overlapping solves of one site only race each other and time out.
+        private static readonly ConcurrentDictionary<string, SemaphoreSlim> SolveLocks = new(StringComparer.OrdinalIgnoreCase);
+
         private readonly IHttpProxySettingsProvider _proxySettingsProvider;
         private readonly ICached<string> _cache;
 
@@ -54,6 +61,21 @@ namespace NzbDrone.Core.IndexerProxies.FlareSolverr
                 return response;
             }
 
+            var solveLock = SolveLocks.GetOrAdd(response.Request.Url.Host, _ => new SemaphoreSlim(1, 1));
+
+            solveLock.Wait();
+            try
+            {
+                return Solve(response);
+            }
+            finally
+            {
+                solveLock.Release();
+            }
+        }
+
+        private HttpResponse Solve(HttpResponse response)
+        {
             var flaresolverrResponse = _httpClient.Execute(GenerateFlareSolverrRequest(response.Request));
 
             if (flaresolverrResponse.StatusCode != HttpStatusCode.OK && flaresolverrResponse.StatusCode != HttpStatusCode.InternalServerError)

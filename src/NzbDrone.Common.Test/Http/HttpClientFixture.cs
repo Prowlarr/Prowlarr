@@ -152,21 +152,23 @@ namespace NzbDrone.Common.Test.Http
 
         [TestCase(CertificateValidationType.Enabled)]
         [TestCase(CertificateValidationType.DisabledForLocalAddresses)]
+        [Retry(5, RetryExceptions = [typeof(HttpRequestException)])]
         public void bad_ssl_should_fail_when_remote_validation_enabled(CertificateValidationType validationType)
         {
             Mocker.GetMock<IConfigService>().SetupGet(x => x.CertificateValidation).Returns(validationType);
-            var request = new HttpRequest($"https://expired.badssl.com");
+            var request = new HttpRequest("https://expired.badssl.com");
 
             Assert.Throws<HttpRequestException>(() => Subject.Execute(request));
             ExceptionVerification.ExpectedErrors(1);
         }
 
         [Test]
+        [Retry(5, RetryExceptions = [typeof(HttpRequestException)])]
         public void bad_ssl_should_pass_if_remote_validation_disabled()
         {
             Mocker.GetMock<IConfigService>().SetupGet(x => x.CertificateValidation).Returns(CertificateValidationType.Disabled);
 
-            var request = new HttpRequest($"https://expired.badssl.com");
+            var request = new HttpRequest("https://expired.badssl.com");
 
             Subject.Execute(request);
             ExceptionVerification.ExpectedErrors(0);
@@ -179,7 +181,7 @@ namespace NzbDrone.Common.Test.Http
 
             var response = Subject.Get<HttpBinResource>(request);
 
-            response.Resource.Url.EndsWith("/get?test=1");
+            response.Resource.Url.Should().EndWith("/get?test=1");
             response.Resource.Args.Should().Contain("test", "1");
         }
 

@@ -269,10 +269,6 @@ namespace NzbDrone.Core.Indexers.Definitions
                     parameters.Set($"tor[cat][{index}]", category);
                 }
             }
-            else
-            {
-                parameters.Set("tor[cat][]", "0");
-            }
 
             if (searchCriteria.MinSize is > 0)
             {
@@ -456,12 +452,12 @@ namespace NzbDrone.Core.Indexers.Definitions
                     release.Title += " [" + flags.Join(" / ") + "]";
                 }
 
-                if (item.Vip)
+                if (item.Vip > 0)
                 {
                     release.Title += " [VIP]";
                 }
 
-                var isFreeLeech = item.Free || item.PersonalFreeLeech || (hasUserVip && item.FreeVip);
+                var isFreeLeech = item.Free > 0 || item.PersonalFreeLeech > 0 || (hasUserVip && item.FreeVip > 0);
 
                 release.DownloadUrl = GetDownloadUrl(id, !isFreeLeech);
                 release.InfoUrl = $"{_settings.BaseUrl}t/{id}";
@@ -808,12 +804,12 @@ namespace NzbDrone.Core.Indexers.Definitions
         [JsonPropertyName("lang_code")]
         public string LanguageCode { get; init; }
         public string Filetype { get; init; }
-        public bool Vip { get; init; }
-        public bool Free { get; init; }
+        public int Vip { get; init; }
+        public int Free { get; init; }
         [JsonPropertyName("personal_freeleech")]
-        public bool PersonalFreeLeech { get; init; }
+        public int PersonalFreeLeech { get; init; }
         [JsonPropertyName("fl_vip")]
-        public bool FreeVip { get; init; }
+        public int FreeVip { get; init; }
         public int Category { get; init; }
         public string Added { get; init; }
         [JsonPropertyName("times_completed")]

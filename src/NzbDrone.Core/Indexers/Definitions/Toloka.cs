@@ -433,10 +433,7 @@ namespace NzbDrone.Core.Indexers.Definitions
             // autologin cookie and sends a new `toloka_sid` and `toloka_data`. Keep them, or the
             // download links of this search answer with the login page and the next search has to
             // log in again.
-            if (indexerResponse.HttpResponse.GetCookieHeaders().Any())
-            {
-                CookiesUpdater?.Invoke(indexerResponse.HttpResponse.GetCookies(), DateTime.Now.AddDays(30));
-            }
+            CookiesUpdater?.Invoke(indexerResponse.HttpResponse.GetCookies(), DateTime.Now.AddDays(30));
 
             return releaseInfos.ToArray();
         }

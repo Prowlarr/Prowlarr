@@ -1,0 +1,489 @@
+{
+  "totalResults": 313900,
+  "maxResults": 313900,
+  "perPage": 30,
+  "nextPageId": 458489,
+  "data": [
+    {
+      "id": 3869336,
+      "name": "Sample.Movie.1989.German.Dubbed.AC3.DL.1080p.BluRay.AVC.Remux-GRP",
+      "added": 1796756719,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 24485566757,
+      "cat": "video",
+      "subCat": "movie",
+      "files": 2,
+      "downloads": 0,
+      "seeders": 0,
+      "releaseType": "p2p",
+      "pretime": 0,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 1,
+          "name": "Action"
+        },
+        {
+          "id": 8,
+          "name": "Comedy"
+        },
+        {
+          "id": 9,
+          "name": "Crime"
+        }
+      ],
+      "tags": [
+        "1080p",
+        "untouched",
+        "bd",
+        "avc",
+        "sdr",
+        "ml",
+        "dubbed",
+        "ac3",
+        "dtsma",
+        "c6",
+        "c2"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": {
+        "pid": 11072,
+        "titleOrigin": "Sample Movie: The Original",
+        "title": "Sample Movie",
+        "productType": "movie",
+        "year": 1989,
+        "endYear": 0,
+        "rating": 5.5,
+        "votes": 797,
+        "imdbId": 98681,
+        "tmdbId": 2648,
+        "tvdbId": null,
+        "tvmazeId": null,
+        "igdbId": null,
+        "steamId": null,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 8,
+            "name": "Comedy"
+          },
+          {
+            "id": 9,
+            "name": "Crime"
+          }
+        ],
+        "certification": 16
+      },
+      "release": {
+        "id": 880261,
+        "isLinked": false,
+        "isNuked": false,
+        "hasInfo": false
+      }
+    },
+    {
+      "id": 3869338,
+      "name": "Sample.Artist.Live.Concert.2025.720p.MBluRay.x264-123",
+      "added": 1796756937,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 9103015716,
+      "cat": "video",
+      "subCat": "vmusic",
+      "files": 2,
+      "downloads": 0,
+      "seeders": 0,
+      "releaseType": "scene",
+      "pretime": 1796756803,
+      "grpname": 123,
+      "genres": null,
+      "tags": [
+        "720p",
+        "encode",
+        "bd",
+        "avc",
+        "sdr",
+        "sl",
+        "ac3",
+        "c6"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": null,
+      "release": null
+    },
+    {
+      "id": 3869323,
+      "name": "Sample.Series.2025.S02.GERMAN.DL.DV.2160p.WEB.h265-GRP",
+      "added": 1796752940,
+      "isPack": 1,
+      "isForeign": 0,
+      "size": 52031356386,
+      "cat": "video",
+      "subCat": "series",
+      "files": 16,
+      "downloads": 0,
+      "seeders": 1,
+      "releaseType": "scene",
+      "pretime": 1,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 6,
+          "name": "Biography"
+        },
+        {
+          "id": 8,
+          "name": "Comedy"
+        },
+        {
+          "id": 9,
+          "name": "Crime"
+        },
+        {
+          "id": 11,
+          "name": "Drama"
+        },
+        {
+          "id": 18,
+          "name": "History"
+        },
+        {
+          "id": 39,
+          "name": "Suspense"
+        }
+      ],
+      "tags": [
+        "2160p",
+        "untouched",
+        "web",
+        "hevc",
+        "dv",
+        "dl",
+        "eac3",
+        "c6"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": {
+        "pid": 80671,
+        "titleOrigin": "Sample Series",
+        "title": "",
+        "productType": "series",
+        "year": 2025,
+        "endYear": null,
+        "rating": 7.3,
+        "votes": 12352,
+        "imdbId": 31289994,
+        "tmdbId": 273247,
+        "tvdbId": 463649,
+        "tvmazeId": 84641,
+        "igdbId": null,
+        "steamId": null,
+        "genres": [
+          {
+            "id": 6,
+            "name": "Biography"
+          },
+          {
+            "id": 8,
+            "name": "Comedy"
+          },
+          {
+            "id": 9,
+            "name": "Crime"
+          },
+          {
+            "id": 11,
+            "name": "Drama"
+          },
+          {
+            "id": 18,
+            "name": "History"
+          },
+          {
+            "id": 39,
+            "name": "Suspense"
+          }
+        ],
+        "certification": "na"
+      },
+      "release": null
+    },
+    {
+      "id": 3869335,
+      "name": "Another.Sample.Movie.2025.720p.WEB.H264-GRP",
+      "added": 1796756427,
+      "isPack": 0,
+      "isForeign": 1,
+      "size": 3505345964,
+      "cat": "video",
+      "subCat": "movie",
+      "files": 2,
+      "downloads": 0,
+      "seeders": 1,
+      "releaseType": "scene",
+      "pretime": 1796755742,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 10,
+          "name": "Documentary"
+        }
+      ],
+      "tags": [
+        "720p",
+        "untouched",
+        "web",
+        "avc",
+        "sdr",
+        "sl",
+        "eac3",
+        "c6"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": {
+        "pid": 86804,
+        "titleOrigin": "Another Sample Movie",
+        "title": null,
+        "productType": "movie",
+        "year": 2025,
+        "endYear": null,
+        "rating": 6.8,
+        "votes": 192,
+        "imdbId": 35521100,
+        "tmdbId": null,
+        "tvdbId": null,
+        "tvmazeId": null,
+        "igdbId": null,
+        "steamId": null,
+        "genres": [
+          {
+            "id": 10,
+            "name": "Documentary"
+          }
+        ],
+        "certification": "na"
+      },
+      "release": null
+    },
+    {
+      "id": 3869327,
+      "name": "Sample_Artist-Sample_Album-VINYL-FLAC-2026-GRP",
+      "added": 1796753911,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 938234226,
+      "cat": "audio",
+      "subCat": "amusic",
+      "files": 15,
+      "downloads": 0,
+      "seeders": 1,
+      "releaseType": "oscene",
+      "pretime": 1796753831,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 163,
+          "name": "Hip-Hop"
+        }
+      ],
+      "tags": [
+        "flac",
+        "vinyl",
+        "c2"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": null,
+      "release": null
+    },
+    {
+      "id": 3869320,
+      "name": "Sample_Band-Sample_EP-EP-WEB-KR-2026-GRP",
+      "added": 1796752329,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 42785909,
+      "cat": "audio",
+      "subCat": "amusic",
+      "files": 9,
+      "downloads": 0,
+      "seeders": 1,
+      "releaseType": "oscene",
+      "pretime": 1796752300,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 205,
+          "name": "Pop"
+        }
+      ],
+      "tags": [
+        "mp3",
+        "web",
+        "c2"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": null,
+      "release": null
+    },
+    {
+      "id": 3869328,
+      "name": "Sample.Game.Ultimate.Edition.Incl.Update.36.MULTi12-GRP",
+      "added": 1796754789,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 110240917421,
+      "cat": "games",
+      "subCat": "gwindows",
+      "files": 155,
+      "downloads": 2,
+      "seeders": 3,
+      "releaseType": "p2p",
+      "pretime": 0,
+      "grpname": "GRP",
+      "genres": [
+        {
+          "id": 58,
+          "name": "Simulator"
+        },
+        {
+          "id": 60,
+          "name": "Strategy"
+        }
+      ],
+      "tags": [
+        "pc",
+        "update"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": false,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": {
+        "pid": 65137,
+        "titleOrigin": "Sample Game",
+        "title": null,
+        "productType": "game",
+        "year": 2023,
+        "endYear": 0,
+        "rating": 0,
+        "votes": 0,
+        "imdbId": null,
+        "tmdbId": null,
+        "tvdbId": null,
+        "tvmazeId": null,
+        "igdbId": 240902,
+        "steamId": 949230,
+        "genres": [
+          {
+            "id": 58,
+            "name": "Simulator"
+          },
+          {
+            "id": 60,
+            "name": "Strategy"
+          }
+        ],
+        "certification": 3
+      },
+      "release": {
+        "id": 880257,
+        "isLinked": false,
+        "isNuked": false,
+        "hasInfo": false
+      }
+    },
+    {
+      "id": 3869308,
+      "name": "Sample_Author-Sample_Audiobook-ABOOK-WEB-DE-2026-GRP",
+      "added": 1796750123,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 575374206,
+      "cat": "audio",
+      "subCat": "audiobook",
+      "files": 32,
+      "downloads": 1,
+      "seeders": 2,
+      "releaseType": "oscene",
+      "pretime": 1796750103,
+      "grpname": "GRP",
+      "genres": null,
+      "tags": [
+        "mp3",
+        "web",
+        "c2"
+      ],
+      "hasDescription": false,
+      "hasMediaInfo": true,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": null,
+      "release": null
+    },
+    {
+      "id": 458489,
+      "name": "Sample.Tutorial.Collection.German-GRP",
+      "added": 1525198585,
+      "isPack": 0,
+      "isForeign": 0,
+      "size": 246377626,
+      "cat": "misc",
+      "subCat": "misc",
+      "files": 19,
+      "downloads": 29,
+      "seeders": 1,
+      "releaseType": "oscene",
+      "pretime": 1525198531,
+      "grpname": "GRP",
+      "genres": null,
+      "tags": null,
+      "relevance": 1,
+      "hasDescription": false,
+      "hasMediaInfo": false,
+      "hasIssues": false,
+      "isIncomplete": false,
+      "isTrumped": false,
+      "isDeprecated": false,
+      "product": null,
+      "release": null
+    }
+  ]
+}

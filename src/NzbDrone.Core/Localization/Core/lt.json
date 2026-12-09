@@ -1,1 +1,14 @@
-{}
+{
+    "Actions": "Veiksmai",
+    "ActiveApps": "Aktyvios programėlės",
+    "ActiveIndexers": "Aktyvūs indekseriai",
+    "Add": "Pridėti",
+    "AddApplication": "Pridėti programą",
+    "AddApplicationImplementation": "Pridėti programą - {implementationName}",
+    "AddCategory": "Pridėti kategoriją",
+    "AddConnection": "Pridėti jungtį",
+    "AddConnectionImplementation": "Pridėti jungtį - {implementationName}",
+    "About": "Apie",
+    "Discord": "Discord",
+    "Docker": "Docker"
+}

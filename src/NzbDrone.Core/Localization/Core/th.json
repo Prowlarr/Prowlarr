@@ -420,5 +420,6 @@
     "FilterPlaceHolder": "ลบ Indexer",
     "PrioritySettings": "ลำดับความสำคัญ: {0}",
     "TheLogLevelDefault": "ระดับการบันทึกมีค่าเริ่มต้นเป็น \"ข้อมูล\" และสามารถเปลี่ยนแปลงได้",
-    "WouldYouLikeToRestoreBackup": "คุณต้องการกู้คืนข้อมูลสำรอง {0} หรือไม่"
+    "WouldYouLikeToRestoreBackup": "คุณต้องการกู้คืนข้อมูลสำรอง {0} หรือไม่",
+    "CountIndexersSelected": "{0} ภาพยนตร์ที่เลือก"
 }

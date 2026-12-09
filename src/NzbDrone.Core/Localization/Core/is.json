@@ -420,5 +420,6 @@
     "FilterPlaceHolder": "Eyða Indexer",
     "PrioritySettings": "Forgangsréttur: {0}",
     "TheLogLevelDefault": "Notkunarstigið er sjálfgefið „Upplýsingar“ og er hægt að breyta því",
-    "WouldYouLikeToRestoreBackup": "Viltu endurheimta öryggisafritið {0}?"
+    "WouldYouLikeToRestoreBackup": "Viltu endurheimta öryggisafritið {0}?",
+    "CountIndexersSelected": "{0} Kvikmynd (ir) valdar"
 }

@@ -605,5 +605,6 @@
     "days": "ימים",
     "OnHealthRestoredHelpText": "בשחזור תקינות",
     "IndexerHDBitsSettingsOriginsHelpText": "אם לא צוין, כל האפשרויות יהיו בשימוש.",
-    "AllowedHosts": "מארחים מורשים"
+    "AllowedHosts": "מארחים מורשים",
+    "IndexerNewznabSettingsAdditionalParametersHelpText": "פרמטרים נוספים"
 }

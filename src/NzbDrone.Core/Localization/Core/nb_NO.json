@@ -242,5 +242,10 @@
     "DownloadClientPneumaticSettingsNzbFolder": "Nzb-mappe",
     "UpdateUiNotWritableHealthCheckMessage": "Oppdateringen kunne ikke installeres fordi UI mappa \"{uiFolder}\" ikke er skrivbar av brukeren \"{userName}\".",
     "SelectAll": "Avmarker alle",
-    "InteractiveSearch": "Interaktive Søk"
+    "InteractiveSearch": "Interaktive Søk",
+    "Category": "Legg til kategori",
+    "SaveChanges": "Ulagrede endringer",
+    "NotificationStatusAllClientHealthCheckMessage": "Alle lister er utilgjengelige grunnet svikt",
+    "IndexerLongTermStatusAllUnavailableHealthCheckMessage": "Alle indexere er utilgjengelige på grunn av feil i mer enn 6 timer",
+    "IndexerStatusAllUnavailableHealthCheckMessage": "Alle lister er utilgjengelige grunnet svikt"
 }

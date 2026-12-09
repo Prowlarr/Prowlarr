@@ -94,7 +94,7 @@ public class XSpeeds : TorrentIndexerBase<XSpeedsSettings>
         return !httpResponse.Content.Contains("logout.php");
     }
 
-    private IndexerCapabilities SetCapabilities()
+    private static IndexerCapabilities SetCapabilities()
     {
         var caps = new IndexerCapabilities
         {
@@ -121,6 +121,7 @@ public class XSpeeds : TorrentIndexerBase<XSpeedsSettings>
         caps.Categories.AddCategoryMapping(112, NewznabStandardCategory.MoviesOther, "Anime Movies");
         caps.Categories.AddCategoryMapping(111, NewznabStandardCategory.MoviesOther, "Anime TV");
         caps.Categories.AddCategoryMapping(150, NewznabStandardCategory.PC, "Apps");
+        caps.Categories.AddCategoryMapping(166, NewznabStandardCategory.PCMac, "Apps MacOS");
         caps.Categories.AddCategoryMapping(153, NewznabStandardCategory.Books, "Books");
         caps.Categories.AddCategoryMapping(154, NewznabStandardCategory.AudioAudiobook, "Books Audiobooks");
         caps.Categories.AddCategoryMapping(155, NewznabStandardCategory.Books, "Books eBooks & Magazines");
@@ -168,6 +169,7 @@ public class XSpeeds : TorrentIndexerBase<XSpeedsSettings>
         caps.Categories.AddCategoryMapping(138, NewznabStandardCategory.TV, "TOTW (x2 upload)");
         caps.Categories.AddCategoryMapping(139, NewznabStandardCategory.Movies, "TOTM (Freeleech)");
         caps.Categories.AddCategoryMapping(138, NewznabStandardCategory.Movies, "TOTW (x2 upload)");
+        caps.Categories.AddCategoryMapping(167, NewznabStandardCategory.Movies, "Weekend Deluxe 4K pack");
         caps.Categories.AddCategoryMapping(20, NewznabStandardCategory.TVSport, "Sports");
         caps.Categories.AddCategoryMapping(88, NewznabStandardCategory.TVSport, "Sports/Football");
         caps.Categories.AddCategoryMapping(86, NewznabStandardCategory.TVSport, "Sports/MotorSports");
@@ -283,12 +285,13 @@ public class XSpeedsRequestGenerator : IIndexerRequestGenerator
     public Action<IDictionary<string, string>, DateTime?> CookiesUpdater { get; set; }
 }
 
-public class XSpeedsParser : IParseIndexerResponse
+public partial class XSpeedsParser : IParseIndexerResponse
 {
     private readonly XSpeedsSettings _settings;
     private readonly IndexerCapabilitiesCategories _categories;
 
-    private readonly Regex _dateAddedRegex = new(@"\d{2}-\d{2}-\d{4} \d{2}:\d{2}", RegexOptions.Compiled);
+    [GeneratedRegex(@"\d{2}-\d{2}-\d{4} \d{2}:\d{2}", RegexOptions.Compiled)]
+    private static partial Regex DateAddedRegex();
 
     public XSpeedsParser(XSpeedsSettings settings, IndexerCapabilitiesCategories categories)
     {
@@ -334,7 +337,7 @@ public class XSpeedsParser : IParseIndexerResponse
             var seeders = ParseUtil.CoerceInt(row.QuerySelector("td:nth-of-type(7)")?.TextContent);
             var peers = seeders + ParseUtil.CoerceInt(row.QuerySelector("td:nth-of-type(8)")?.TextContent.Trim());
 
-            var categoryLink = row.QuerySelector("td:nth-of-type(1) a").GetAttribute("href");
+            var categoryLink = row.QuerySelector("td:nth-of-type(1) a")?.GetAttribute("href");
             var cat = ParseUtil.GetArgumentFromQueryString(categoryLink, "category");
 
             var release = new TorrentInfo
@@ -347,14 +350,15 @@ public class XSpeedsParser : IParseIndexerResponse
                 Categories = _categories.MapTrackerCatToNewznab(cat),
                 Seeders = seeders,
                 Peers = peers,
-                Size =  ParseUtil.GetBytes(row.QuerySelector("td:nth-of-type(5)")?.TextContent.Trim()),
+                Size = ParseUtil.GetBytes(row.QuerySelector("td:nth-of-type(5)")?.TextContent.Trim()),
                 Grabs = ParseUtil.CoerceInt(row.QuerySelector("td:nth-child(6)")?.TextContent),
                 DownloadVolumeFactor = downloadVolumeFactor,
                 UploadVolumeFactor = row.QuerySelector("img[title^=\"x2 Torrent\"]") != null ? 2 : 1,
-                MinimumRatio = 0.8
+                MinimumRatio = 1.0,
+                MinimumSeedTime = 259200,
             };
 
-            var dateAddedMatch = _dateAddedRegex.Match(row.QuerySelector("td:nth-of-type(2) > div:last-child").TextContent.Trim());
+            var dateAddedMatch = DateAddedRegex().Match(row.QuerySelector("td:nth-of-type(2) > div:last-child")?.TextContent.Trim() ?? string.Empty);
             if (dateAddedMatch.Success)
             {
                 release.PublishDate = DateTime.ParseExact(dateAddedMatch.Value, "dd-MM-yyyy HH:mm", CultureInfo.InvariantCulture);

@@ -66,6 +66,8 @@ namespace NzbDrone.Core.Indexers.Definitions
                 }
             };
 
+            caps.Categories.AddCategoryMapping(1, NewznabStandardCategory.Other);
+
             return caps;
         }
     }

@@ -53,6 +53,22 @@ namespace NzbDrone.Core.Test.IndexerTests.NzbIndexTests
         }
 
         [Test]
+        public async Task should_support_the_category_its_releases_carry()
+        {
+            var responseJson = ReadAllText(@"Files/Indexers/NzbIndex/search.json");
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Setup(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Get), Subject.Definition))
+                .ReturnsAsync((HttpRequest r, IndexerDefinition _) => new HttpResponse(r, new HttpHeader { { "Content-Type", "application/json" } }, new CookieCollection(), responseJson));
+
+            var releases = (await Subject.Fetch(new BasicSearchCriteria { SearchTerm = "test" })).Releases;
+            var releaseCategories = releases.SelectMany(r => r.Categories).Select(c => c.Id).Distinct().ToArray();
+
+            releaseCategories.Should().Equal(NewznabStandardCategory.Other.Id);
+            Subject.Capabilities.Categories.SupportedCategories(releaseCategories).Should().Equal(releaseCategories);
+        }
+
+        [Test]
         public void should_build_search_url_without_api_key()
         {
             var searchCriteria = new BasicSearchCriteria { SearchTerm = "test", Limit = 25, Offset = 0 };

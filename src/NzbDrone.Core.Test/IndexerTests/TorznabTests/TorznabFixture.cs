@@ -47,6 +47,43 @@ namespace NzbDrone.Core.Test.IndexerTests.TorznabTests
         }
 
         [Test]
+        public async Task should_use_native_endpoint_for_yemapt()
+        {
+            var preset = Subject.DefaultDefinitions.Single(d => d.Name == "YemaPT");
+            var settings = (TorznabSettings)preset.Settings;
+
+            (settings.BaseUrl + settings.ApiPath).Should().Be("https://www.yemapt.org/openApi/torznab/api");
+            settings.ApiKey.Should().BeNullOrEmpty();
+            settings.ApiKey = "sample_key";
+            Subject.Definition.Settings = settings;
+
+            const string feed = """
+                <rss xmlns:torznab="http://torznab.com/schemas/2015/feed" version="2.0">
+                  <channel><title>Example</title><item>
+                    <title>Example.2026.1080p</title>
+                    <guid isPermaLink="false">opaque-id</guid>
+                    <comments>https://example.org/#/torrent/detail/42</comments>
+                    <link>https://example.org/download?token=a%2Bb</link>
+                    <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+                    <enclosure url="https://example.org/download?token=a%2Bb" length="123456" type="application/x-bittorrent"/>
+                    <category>2000</category>
+                    <torznab:attr name="category" value="2000"/>
+                    <torznab:attr name="size" value="123456"/>
+                    <torznab:attr name="seeders" value="6"/>
+                  </item></channel>
+                </rss>
+                """;
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Setup(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(r => r.Url.FullUri.StartsWith("https://www.yemapt.org/openApi/torznab/api?t=search") && r.Url.FullUri.Contains("&apikey=sample_key")), Subject.Definition))
+                .ReturnsAsync((HttpRequest r, IndexerDefinition _) => new HttpResponse(r, new HttpHeader(), new CookieCollection(), feed));
+
+            var release = (TorrentInfo)(await Subject.Fetch(new MovieSearchCriteria())).Releases.Single();
+            release.DownloadUrl.Should().Be("https://example.org/download?token=a%2Bb");
+            release.Seeders.Should().Be(6);
+        }
+
+        [Test]
         public async Task should_parse_recent_feed_from_torznab_hdaccess_net()
         {
             var recentFeed = ReadAllText(@"Files/Indexers/Torznab/torznab_hdaccess_net.xml");

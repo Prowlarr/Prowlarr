@@ -94,6 +94,7 @@ namespace NzbDrone.Core.Indexers.Torznab
                 yield return GetDefinition("AnimeTosho", "Anime NZB/DDL mirror", settings: GetSettings("https://feed.animetosho.org"), categories: [2020, 5070]);
                 yield return GetDefinition("Anthelion", "Anthelion (ANT) is a Private Torrent Tracker for MOVIES", settings: GetSettings("https://anthelion.me", apiPath: "/api.php", additionalParameters: "&usetoken=none&freetorrent="), categories: [2000]);
                 yield return GetDefinition("Torrent Network", "Torrent Network (TN) is a GERMAN Private site for TV / MOVIES / GENERAL", language: "de-DE", settings: GetSettings("https://tntracker.org", apiPath: "/api/torznab/api"));
+                yield return GetDefinition("YemaPT", "YemaPT is a CHINESE Private Torrent Tracker for GENERAL", language: "zh-CN", settings: GetSettings("https://www.yemapt.org", apiPath: "/openApi/torznab/api"));
                 yield return GetDefinition("Generic Torznab", "A Newznab-like api for torrents.", settings: GetSettings(""));
             }
         }

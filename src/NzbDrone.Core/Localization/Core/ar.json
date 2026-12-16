@@ -420,5 +420,6 @@
     "FilterPlaceHolder": "حذف المفهرس",
     "PrioritySettings": "الأولوية: {0}",
     "TheLogLevelDefault": "يتم تعيين مستوى السجل افتراضيًا على \"المعلومات\" ويمكن تغييره",
-    "WouldYouLikeToRestoreBackup": "هل ترغب في استعادة النسخة الاحتياطية {0}؟"
+    "WouldYouLikeToRestoreBackup": "هل ترغب في استعادة النسخة الاحتياطية {0}؟",
+    "CountIndexersSelected": "تم تحديد {0} فيلم (أفلام)"
 }

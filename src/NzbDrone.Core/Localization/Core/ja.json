@@ -422,5 +422,6 @@
     "PrioritySettings": "優先度：{0}",
     "TheLogLevelDefault": "ログレベルのデフォルトは「情報」であり、で変更できます。",
     "WouldYouLikeToRestoreBackup": "バックアップ{0}を復元しますか？",
-    "UseSsl": "SSLを使用する"
+    "UseSsl": "SSLを使用する",
+    "CountIndexersSelected": "{0}選択された映画"
 }

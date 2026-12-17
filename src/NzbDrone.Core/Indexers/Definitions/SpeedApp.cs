@@ -71,6 +71,7 @@ namespace NzbDrone.Core.Indexers.Definitions
             caps.Categories.AddCategoryMapping(6, NewznabStandardCategory.BooksEBook, "E-books");
             caps.Categories.AddCategoryMapping(5, NewznabStandardCategory.Audio, "Music");
             caps.Categories.AddCategoryMapping(64, NewznabStandardCategory.AudioVideo, "Music Video");
+            caps.Categories.AddCategoryMapping(68, NewznabStandardCategory.AudioLossless, "Music Lossless");
             caps.Categories.AddCategoryMapping(18, NewznabStandardCategory.Other, "Images");
             caps.Categories.AddCategoryMapping(22, NewznabStandardCategory.TVSport, "TV Sports");
             caps.Categories.AddCategoryMapping(58, NewznabStandardCategory.TVSport, "TV Sports Ro");

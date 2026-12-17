@@ -21,5 +21,9 @@
     "Warn": "警告",
     "YesCancel": "确认 ,取消",
     "Yesterday": "昨天",
-    "AddConnection": "Add Connection"
+    "AddConnection": "Add Connection",
+    "AddConnectionImplementation": "china",
+    "AddDownloadClientImplementation": "china",
+    "AddIndexerImplementation": "china",
+    "Connections": "Add Connection"
 }

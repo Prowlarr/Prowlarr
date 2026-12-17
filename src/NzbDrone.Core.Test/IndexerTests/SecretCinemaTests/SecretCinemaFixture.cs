@@ -16,6 +16,7 @@ using NzbDrone.Core.Test.Framework;
 
 namespace NzbDrone.Core.Test.IndexerTests.SecretCinemaTests
 {
+    [Obsolete("Migrated to YAML for Torznab API")]
     [TestFixture]
     public class SecretCinemaFixture : CoreTest<SecretCinema>
     {

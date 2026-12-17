@@ -16,6 +16,7 @@ using NzbDrone.Core.Parser.Model;
 
 namespace NzbDrone.Core.Indexers.Definitions;
 
+[Obsolete("Migrated to YAML for Torznab API")]
 public class SecretCinema : GazelleBase<GazelleSettings>
 {
     public override string Name => "Secret Cinema";

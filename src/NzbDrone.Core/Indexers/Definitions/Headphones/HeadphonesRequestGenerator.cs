@@ -56,14 +56,14 @@ namespace NzbDrone.Core.Indexers.Headphones
 
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
                 {
-                    parameters.Add("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Add("q", searchCriteria.SearchTerm);
                 }
             }
             else
             {
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.MusicSearchAvailable)
                 {
-                    parameters.Add("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Add("q", searchCriteria.SearchTerm);
                 }
             }
 
@@ -96,7 +96,7 @@ namespace NzbDrone.Core.Indexers.Headphones
 
             if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
             {
-                parameters.Add("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                parameters.Add("q", searchCriteria.SearchTerm);
             }
 
             pageableRequests.Add(GetPagedRequests(searchCriteria, parameters));
@@ -134,11 +134,6 @@ namespace NzbDrone.Core.Indexers.Headphones
             request.HttpRequest.Credentials = new BasicNetworkCredential(Settings.Username, Settings.Password);
 
             yield return request;
-        }
-
-        private static string NewsnabifyTitle(string title)
-        {
-            return title.Replace("+", "%20");
         }
     }
 }

@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using NzbDrone.Core.Annotations;
+
 namespace NzbDrone.Core.Applications.Radarr
 {
     public class RadarrField
@@ -8,6 +11,11 @@ namespace NzbDrone.Core.Applications.Radarr
         public bool Advanced { get; set; }
         public string Section { get; set; }
         public string Hidden { get; set; }
+
+        // Read from Radarr's schema; never sent back.
+        public List<SelectOption> SelectOptions { get; set; }
+
+        public bool ShouldSerializeSelectOptions() => false;
 
         public RadarrField Clone()
         {

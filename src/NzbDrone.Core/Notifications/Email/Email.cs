@@ -110,6 +110,7 @@ namespace NzbDrone.Core.Notifications.Email
         {
             using var client = new SmtpClient();
             client.Timeout = 10000;
+            client.CheckCertificateRevocation = false;
 
             var useEncyption = (EmailEncryptionType)settings.UseEncryption;
 

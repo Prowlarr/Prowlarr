@@ -482,7 +482,7 @@ namespace NzbDrone.Core.Indexers
 
                 var retryTime = ex.RetryAfter != TimeSpan.Zero ? ex.RetryAfter : minimumBackoff;
 
-                _indexerStatusService.RecordFailure(Definition.Id, retryTime);
+                _indexerStatusService.RecordFailure(Definition.Id, retryTime, ex.RetryAfter != TimeSpan.Zero);
                 _logger.Warn(ex, "Request Limit reached for {0}. Disabled for {1}", this, retryTime);
             }
             catch (HttpException ex)

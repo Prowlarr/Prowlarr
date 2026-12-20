@@ -212,6 +212,7 @@ namespace NzbDrone.Host
                     {
                         serverOptions.AllowSynchronousIO = false;
                         serverOptions.Limits.MaxRequestBodySize = null;
+                        serverOptions.Limits.MaxRequestLineSize = 16_384;
                     });
                     builder.UseStartup<Startup>();
                 });

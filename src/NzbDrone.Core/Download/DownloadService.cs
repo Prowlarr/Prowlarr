@@ -98,7 +98,7 @@ namespace NzbDrone.Core.Download
             {
                 if (ex.InnerException is TooManyRequestsException http429)
                 {
-                    _indexerStatusService.RecordFailure(release.IndexerId, http429.RetryAfter);
+                    _indexerStatusService.RecordFailure(release.IndexerId, http429.RetryAfter, http429.RetryAfter != TimeSpan.Zero);
                 }
                 else
                 {
@@ -164,7 +164,7 @@ namespace NzbDrone.Core.Download
             {
                 if (ex.InnerException is TooManyRequestsException http429)
                 {
-                    _indexerStatusService.RecordFailure(indexerId, http429.RetryAfter);
+                    _indexerStatusService.RecordFailure(indexerId, http429.RetryAfter, http429.RetryAfter != TimeSpan.Zero);
                 }
                 else
                 {

@@ -315,6 +315,41 @@ namespace NzbDrone.Common.Test.Http
         }
 
         [Test]
+        public void should_keep_cookie_rotated_during_redirect()
+        {
+            var firstResponseCookies = new CookieCollection();
+            firstResponseCookies.Add(new Cookie("PHPSESSID", "old", "/", "example.com"));
+            firstResponseCookies.Add(new Cookie("keep", "from-redirect", "/", "example.com"));
+
+            var redirectResponseCookies = new CookieCollection();
+            redirectResponseCookies.Add(new Cookie("PHPSESSID", "new", "/", "example.com"));
+
+            var callCount = 0;
+            var dispatcher = new Mock<IHttpDispatcher>();
+            dispatcher.Setup(d => d.GetResponseAsync(It.IsAny<HttpRequest>(), It.IsAny<CookieContainer>()))
+                .ReturnsAsync((HttpRequest request, CookieContainer cookies) =>
+                {
+                    if (callCount++ == 0)
+                    {
+                        return new HttpResponse(request, new HttpHeader { { "Location", "/" } }, firstResponseCookies, Array.Empty<byte>(), 0, HttpStatusCode.Found);
+                    }
+
+                    return new HttpResponse(request, new HttpHeader(), redirectResponseCookies, Array.Empty<byte>());
+                });
+
+            var client = new HttpClient(Array.Empty<IHttpRequestInterceptor>(), Mocker.Resolve<ICacheManager>(), Mocker.Resolve<IRateLimitService>(), dispatcher.Object, Mocker.Resolve<Logger>());
+            var request = new HttpRequest("https://example.com/login")
+            {
+                AllowAutoRedirect = true
+            };
+
+            var response = client.Execute(request);
+
+            response.GetCookies().Should().Contain("PHPSESSID", "new")
+                .And.Contain("keep", "from-redirect");
+        }
+
+        [Test]
         public void should_follow_redirects_to_https()
         {
             var request = new HttpRequestBuilder($"https://{_httpBinHost}/redirect-to")

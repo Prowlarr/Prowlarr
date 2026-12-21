@@ -103,17 +103,9 @@ namespace NzbDrone.Common.Http
 
                     // Keep cookies from earlier redirects, but don't overwrite cookies
                     // that were set or rotated by a later response.
-                    foreach (Cookie cookie in responseCookies)
+                    foreach (var cookie in responseCookies.Where(cookie => !response.Cookies.Contains(cookie)))
                     {
-                        var cookieExists = response.Cookies.Cast<Cookie>().Any(c =>
-                            c.Name.Equals(cookie.Name, StringComparison.OrdinalIgnoreCase) &&
-                            c.Domain.Equals(cookie.Domain, StringComparison.OrdinalIgnoreCase) &&
-                            c.Path.Equals(cookie.Path, StringComparison.OrdinalIgnoreCase));
-
-                        if (!cookieExists)
-                        {
-                            response.Cookies.Add(cookie);
-                        }
+                        response.Cookies.Add(cookie);
                     }
                 }
                 while (response.HasHttpRedirect);

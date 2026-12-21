@@ -65,5 +65,30 @@ namespace NzbDrone.Core.Test.IndexerTests.AvistazTests
             torrentInfo.Subs.Should().HaveCount(27);
             torrentInfo.Subs.First().Should().Be("Arabic");
         }
+
+        [Test]
+        public void should_reuse_token_from_login_when_testing()
+        {
+            var recentFeed = ReadAllText(@"Files/Indexers/Avistaz/recentfeed.json");
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Setup(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Post), Subject.Definition))
+                .ReturnsAsync((HttpRequest r, IndexerDefinition _) => new HttpResponse(r, new HttpHeader { { "Content-Type", "application/json" } }, new CookieCollection(), "{\"token\":\"test-token\",\"expiry\":86400}"));
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Setup(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Get), Subject.Definition))
+                .ReturnsAsync((HttpRequest r, IndexerDefinition _) => r.Headers.GetSingleValue("Authorization") == "Bearer test-token"
+                    ? new HttpResponse(r, new HttpHeader { { "Content-Type", "application/json" } }, new CookieCollection(), recentFeed)
+                    : new HttpResponse(r, new HttpHeader { { "Content-Type", "application/json" } }, new CookieCollection(), "{\"message\":\"Unauthenticated.\"}", statusCode: HttpStatusCode.Unauthorized));
+
+            var result = Subject.Test();
+
+            result.IsValid.Should().BeTrue();
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Verify(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Post), Subject.Definition), Times.Once());
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Verify(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Get), Subject.Definition), Times.Once());
+        }
     }
 }

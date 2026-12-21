@@ -89,7 +89,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Avistaz
         {
             try
             {
-                await GetToken().ConfigureAwait(false);
+                Settings.Token = await GetToken().ConfigureAwait(false);
             }
             catch (HttpException ex)
             {

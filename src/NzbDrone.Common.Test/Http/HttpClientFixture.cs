@@ -560,6 +560,23 @@ namespace NzbDrone.Common.Test.Http
         }
 
         [Test]
+        public void should_keep_newest_cookie_value_when_following_redirects()
+        {
+            // The first hop only carries the request cookie, the second hop rotates it.
+            var request = new HttpRequestBuilder($"https://{_httpBinHost}/redirect-to")
+                .AddQueryParam("url", $"https://{_httpBinHost}/cookies/set?my=new")
+                .Build();
+            request.Cookies.Add("my", "old");
+            request.AllowAutoRedirect = true;
+            request.StoreRequestCookie = false;
+            request.StoreResponseCookie = false;
+
+            var response = Subject.Get<HttpCookieResource>(request);
+
+            response.Resource.Cookies.Should().HaveCount(1).And.Contain("my", "new");
+        }
+
+        [Test]
         public void should_delete_request_cookie()
         {
             var requestDelete = new HttpRequest($"https://{_httpBinHost}/cookies/delete?my");

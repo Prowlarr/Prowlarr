@@ -101,7 +101,14 @@ namespace NzbDrone.Common.Http
 
                     response = await ExecuteRequestAsync(request, responseContainer);
 
-                    response.Cookies.Add(responseCookies);
+                    // CookieCollection.Add replaces cookies with the same name, so only add cookies from
+                    // earlier responses that were not set again by a later one. This deliberately matches by
+                    // name only: CookieCollection.Contains(cookie) also compares the value, so a stale value
+                    // would not match and would overwrite the newer one.
+                    foreach (var cookie in responseCookies.Where(cookie => response.Cookies[cookie.Name] == null))
+                    {
+                        response.Cookies.Add(cookie);
+                    }
                 }
                 while (response.HasHttpRedirect);
             }

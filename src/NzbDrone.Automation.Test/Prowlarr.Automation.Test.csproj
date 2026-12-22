@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Selenium.Support" Version="4.55.0" />
-    <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="159.0.8154.5900" />
+    <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="159.0.8154.11200" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NzbDrone.Test.Common\Prowlarr.Test.Common.csproj" />

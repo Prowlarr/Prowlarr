@@ -116,6 +116,7 @@ namespace NzbDrone.Core.Indexers.Newznab
             releaseInfo.Grabs = GetIntAttribute(item, new[] { "grabs" });
             releaseInfo.Files = GetIntAttribute(item, new[] { "files" });
             releaseInfo.PosterUrl = GetPosterUrl(item);
+            releaseInfo.IndexerFlags = GetFlags(item);
 
             return releaseInfo;
         }
@@ -239,6 +240,18 @@ namespace NzbDrone.Core.Indexers.Newznab
             }
 
             return url;
+        }
+
+        protected HashSet<IndexerFlag> GetFlags(XElement item)
+        {
+            var flags = new HashSet<IndexerFlag>();
+
+            if (TryGetNewznabAttribute(item, "prematch") == "1" || TryGetNewznabAttribute(item, "haspretime") == "1")
+            {
+                flags.Add(IndexerFlag.Scene);
+            }
+
+            return flags;
         }
 
         protected virtual int GetIntAttribute(XElement item, string[] attributes)

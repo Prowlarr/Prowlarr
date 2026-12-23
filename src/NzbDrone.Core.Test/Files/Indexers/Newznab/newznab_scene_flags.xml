@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <title>indexer.local</title>
+    <item>
+      <title>Series.Title.S01E01.1080p.WEB.H264-GROUP</title>
+      <guid isPermaLink="true">http://indexer.local/details/1</guid>
+      <link>http://indexer.local/getnzb/1.nzb</link>
+      <comments>http://indexer.local/details/1#comments</comments>
+      <pubDate>Mon, 27 Jul 2026 05:00:01 +0000</pubDate>
+      <category>TV &gt; HD</category>
+      <enclosure url="http://indexer.local/getnzb/1.nzb" length="1183105773" type="application/x-nzb" />
+      <newznab:attr name="category" value="5000" />
+      <newznab:attr name="prematch" value="1" />
+    </item>
+    <item>
+      <title>Series.Title.S01E02.1080p.WEB.H264-GROUP</title>
+      <guid isPermaLink="true">http://indexer.local/details/2</guid>
+      <link>http://indexer.local/getnzb/2.nzb</link>
+      <comments>http://indexer.local/details/2#comments</comments>
+      <pubDate>Mon, 27 Jul 2026 05:00:02 +0000</pubDate>
+      <category>TV &gt; HD</category>
+      <enclosure url="http://indexer.local/getnzb/2.nzb" length="1183105773" type="application/x-nzb" />
+      <newznab:attr name="category" value="5000" />
+      <newznab:attr name="haspretime" value="1" />
+    </item>
+    <item>
+      <title>Series.Title.S01E03.1080p.WEB.H264-GROUP</title>
+      <guid isPermaLink="true">http://indexer.local/details/3</guid>
+      <link>http://indexer.local/getnzb/3.nzb</link>
+      <comments>http://indexer.local/details/3#comments</comments>
+      <pubDate>Mon, 27 Jul 2026 05:00:03 +0000</pubDate>
+      <category>TV &gt; HD</category>
+      <enclosure url="http://indexer.local/getnzb/3.nzb" length="1183105773" type="application/x-nzb" />
+      <newznab:attr name="category" value="5000" />
+      <newznab:attr name="prematch" value="0" />
+      <newznab:attr name="haspretime" value="0" />
+    </item>
+    <item>
+      <title>Series.Title.S01E04.1080p.WEB.H264-GROUP</title>
+      <guid isPermaLink="true">http://indexer.local/details/4</guid>
+      <link>http://indexer.local/getnzb/4.nzb</link>
+      <comments>http://indexer.local/details/4#comments</comments>
+      <pubDate>Mon, 27 Jul 2026 05:00:04 +0000</pubDate>
+      <category>TV &gt; HD</category>
+      <enclosure url="http://indexer.local/getnzb/4.nzb" length="1183105773" type="application/x-nzb" />
+      <newznab:attr name="category" value="5000" />
+    </item>
+  </channel>
+</rss>

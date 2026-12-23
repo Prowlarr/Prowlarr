@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NLog;
 using NzbDrone.Core.Configuration;
@@ -5,6 +6,7 @@ using NzbDrone.Core.Messaging.Events;
 
 namespace NzbDrone.Core.Indexers.Definitions
 {
+    [Obsolete("Migrated to YAML for Torznab API")]
     public class SpeedApp : SpeedAppBase
     {
         public override string Name => "SpeedApp.io";

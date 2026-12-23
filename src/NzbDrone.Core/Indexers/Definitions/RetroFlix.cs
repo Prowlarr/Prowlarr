@@ -6,6 +6,7 @@ using NzbDrone.Core.Messaging.Events;
 
 namespace NzbDrone.Core.Indexers.Definitions
 {
+    [Obsolete("Migrated to YAML for Torznab API")]
     public class RetroFlix : SpeedAppBase
     {
         public override string Name => "RetroFlix";

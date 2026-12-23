@@ -24,6 +24,7 @@ using NzbDrone.Core.Validation;
 
 namespace NzbDrone.Core.Indexers.Definitions
 {
+    [Obsolete("Migrated to YAML for Torznab API")]
     public abstract class SpeedAppBase : TorrentIndexerBase<SpeedAppSettings>
     {
         private string LoginUrl => Settings.BaseUrl + "api/login";

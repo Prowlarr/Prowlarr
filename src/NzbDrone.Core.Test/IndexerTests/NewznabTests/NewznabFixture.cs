@@ -69,6 +69,24 @@ namespace NzbDrone.Core.Test.IndexerTests.NewznabTests
         }
 
         [Test]
+        public async Task should_set_scene_flag_from_prematch_or_haspretime()
+        {
+            var recentFeed = ReadAllText(@"Files/Indexers/Newznab/newznab_scene_flags.xml");
+
+            Mocker.GetMock<IIndexerHttpClient>()
+                .Setup(o => o.ExecuteProxiedAsync(It.Is<HttpRequest>(v => v.Method == HttpMethod.Get), Subject.Definition))
+                .ReturnsAsync((HttpRequest r, IndexerDefinition _) => new HttpResponse(r, new HttpHeader(), new CookieCollection(), recentFeed));
+
+            var releases = (await Subject.Fetch(new TvSearchCriteria { Categories = new int[] { 5000 }, Limit = 100, Offset = 0 })).Releases;
+
+            releases.Should().HaveCount(4);
+
+            releases.OrderBy(r => r.Title)
+                .Select(r => r.IndexerFlags.Contains(IndexerFlag.Scene))
+                .Should().Equal(true, true, false, false);
+        }
+
+        [Test]
         public void should_use_best_pagesize_reported_by_caps()
         {
             _caps.LimitsMax = 30;

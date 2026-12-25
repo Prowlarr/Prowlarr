@@ -64,6 +64,17 @@ namespace NzbDrone.Core.Test.IndexerTests.NewznabTests
         }
 
         [Test]
+        public void should_send_plus_in_search_term_as_plus()
+        {
+            _movieSearchCriteria.SearchTerm = "C++";
+            var results = Subject.GetSearchRequests(_movieSearchCriteria);
+
+            var page = results.GetAllTiers().First().First();
+
+            page.Url.FullUri.Should().Contain("&q=C%2B%2B");
+        }
+
+        [Test]
         public void should_not_get_unlimited_pages()
         {
             var results = Subject.GetSearchRequests(_movieSearchCriteria);

@@ -818,5 +818,7 @@
     "IndexerBeyondHDSettingsRewindOnlyHelpText": "仅重新搜索",
     "IndexerIPTorrentsSettingsSearchSortBy": "搜索排序依据",
     "IndexerIPTorrentsSettingsSearchSortByHelpText": "选择搜索结果的排序方式",
-    "IndexerSettingsRssKey": "RSS密钥"
+    "IndexerSettingsRssKey": "RSS密钥",
+    "IndexerSettingsQueryTimeout": "查询超时",
+    "IndexerSettingsQueryTimeoutHelpText": "在放弃之前，需要等待这个索引器多久的回应。留空则使用默认值（{defaultTimeoutSeconds} 秒）"
 }

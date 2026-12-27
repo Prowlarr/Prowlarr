@@ -1100,6 +1100,9 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
 
             foreach (var searchPath in search.Paths)
             {
+                // Few titles carry the new year in January, so keywordless searches use the previous one
+                variables[".Today.Year"] = DateTime.Today.AddMonths(-1).Year.ToString();
+
                 variables[".Categories"] = mappedCategories;
 
                 // skip path if categories don't match
@@ -1227,6 +1230,9 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
                 var request = requestBuilder
                     .WithRateLimit(_rateLimit.TotalSeconds)
                     .Build();
+
+                // The parser completes dates without a year, which needs the current one
+                variables[".Today.Year"] = DateTime.Today.Year.ToString();
 
                 yield return new CardigannRequest(request, variables, searchPath);
             }

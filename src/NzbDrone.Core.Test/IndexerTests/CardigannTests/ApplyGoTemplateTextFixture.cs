@@ -21,7 +21,7 @@ namespace NzbDrone.Core.Test.IndexerTests.CardigannTests
                 [".Config.sitelink"] = "https://somesite.com/",
                 [".True"] = "True",
                 [".False"] = null,
-                [".Today.Year"] = DateTime.Today.Year.ToString(),
+                [".Today.Year"] = DateTime.Today.AddMonths(-1).Year.ToString(),
                 [".Categories"] = new string[] { "tv", "movies" }
             };
 
@@ -76,7 +76,7 @@ namespace NzbDrone.Core.Test.IndexerTests.CardigannTests
         {
             var result = Subject.ApplyGoTemplateText(template, _variables);
 
-            result.Should().Be(DateTime.Now.Year.ToString());
+            result.Should().Be(DateTime.Now.AddMonths(-1).Year.ToString());
         }
 
         [TestCase("{{if .False }}0{{else}}1{{end}}", "1")]

@@ -30,7 +30,7 @@ namespace NzbDrone.Core.Indexers.Definitions
         public override IndexerPrivacy Privacy => IndexerPrivacy.Private;
         public override IndexerCapabilities Capabilities => SetCapabilities();
         public override bool SupportsRedirect => true;
-        public override TimeSpan RateLimit => TimeSpan.FromSeconds(3);
+        public override TimeSpan RateLimit => TimeSpan.FromSeconds(10);
 
         public Orpheus(IIndexerHttpClient httpClient,
                        IEventAggregator eventAggregator,

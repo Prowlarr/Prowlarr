@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
-using System.Net.Http;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using NLog;
@@ -16,7 +15,6 @@ using NzbDrone.Core.Indexers.Settings;
 using NzbDrone.Core.IndexerSearch.Definitions;
 using NzbDrone.Core.Messaging.Events;
 using NzbDrone.Core.Parser.Model;
-using static Newtonsoft.Json.Formatting;
 
 namespace NzbDrone.Core.Indexers.Definitions
 {
@@ -146,7 +144,7 @@ namespace NzbDrone.Core.Indexers.Definitions
 
     public class KnabenRequestGenerator : IIndexerRequestGenerator
     {
-        private const string ApiSearchEndpoint = "https://api.knaben.org/v1";
+        private const string ApiUrl = "https://api.knaben.org/v2";
 
         private readonly IndexerCapabilities _capabilities;
 
@@ -202,43 +200,35 @@ namespace NzbDrone.Core.Indexers.Definitions
 
         private IEnumerable<IndexerRequest> CreateRequest(SearchCriteriaBase searchCriteria, string searchTerm)
         {
-            var body = new Dictionary<string, object>
-            {
-                { "order_by", "date" },
-                { "order_direction", "desc" },
-                { "from", 0 },
-                { "size", 100 },
-                { "hide_unsafe", true }
-            };
-
             var searchQuery = searchTerm.Trim();
+            var isSearch = searchQuery.IsNotNullOrWhiteSpace();
 
-            if (searchQuery.IsNotNullOrWhiteSpace())
+            // The search endpoint requires a query, browse returns the latest releases
+            var requestBuilder = new HttpRequestBuilder(ApiUrl)
+                .Resource(isSearch ? "search" : "browse")
+                .Accept(HttpAccept.Json)
+                .AddQueryParam("o", "date")
+                .AddQueryParam("d", "desc")
+                .AddQueryParam("f", 0)
+                .AddQueryParam("s", 100)
+                .AddQueryParam("xxx", "true")
+                .AddQueryParam("dead", "true");
+
+            if (isSearch)
             {
-                body.Add("search_type", "100%");
-                body.Add("search_field", "title");
-                body.Add("query", searchQuery);
+                requestBuilder
+                    .AddQueryParam("q", searchQuery)
+                    .AddQueryParam("sf", "title");
             }
 
             var categories = _capabilities.Categories.MapTorznabCapsToTrackers(searchCriteria.Categories);
 
             if (categories is { Count: > 0 })
             {
-                body.Add("categories", categories.Select(int.Parse).Distinct().ToArray());
+                requestBuilder.AddQueryParam("c", string.Join(",", categories));
             }
 
-            var request = new HttpRequest(ApiSearchEndpoint, HttpAccept.Json)
-            {
-                Headers =
-                {
-                    ContentType = "application/json"
-                },
-                Method = HttpMethod.Post
-            };
-            request.SetContent(body.ToJson());
-            request.ContentSummary = body.ToJson(None);
-
-            yield return new IndexerRequest(request);
+            yield return new IndexerRequest(requestBuilder.Build());
         }
 
         public Func<IDictionary<string, string>> GetCookies { get; set; }

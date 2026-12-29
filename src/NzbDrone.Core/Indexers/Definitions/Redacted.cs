@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -30,7 +31,6 @@ namespace NzbDrone.Core.Indexers.Definitions
         public override string Description => "REDActed (Aka.PassTheHeadPhones) is one of the most well-known music trackers.";
         public override IndexerPrivacy Privacy => IndexerPrivacy.Private;
         public override IndexerCapabilities Capabilities => SetCapabilities();
-        public override bool SupportsRedirect => true;
         public override TimeSpan RateLimit => TimeSpan.FromSeconds(3);
 
         public Redacted(IIndexerHttpClient httpClient,
@@ -78,7 +78,7 @@ namespace NzbDrone.Core.Indexers.Definitions
             return cleanReleases;
         }
 
-        private IndexerCapabilities SetCapabilities()
+        private static IndexerCapabilities SetCapabilities()
         {
             var caps = new IndexerCapabilities
             {
@@ -163,7 +163,7 @@ namespace NzbDrone.Core.Indexers.Definitions
 
             if (searchCriteria.Year.HasValue)
             {
-                parameters.Set("year", searchCriteria.Year.ToString());
+                parameters.Set("year", searchCriteria.Year.Value.ToString(CultureInfo.InvariantCulture));
             }
 
             pageableRequests.Add(GetPagedRequests(searchCriteria, parameters));

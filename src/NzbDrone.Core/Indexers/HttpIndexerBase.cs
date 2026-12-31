@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using FluentValidation.Results;
@@ -41,6 +42,7 @@ namespace NzbDrone.Core.Indexers
                     { Result.HasHttpServerError: true } => PredicateResult.True(),
                     { Result.StatusCode: HttpStatusCode.RequestTimeout } => PredicateResult.True(),
                     { Exception: HttpException { Response.HasHttpServerError: true } } => PredicateResult.True(),
+                    { Exception: HttpRequestException ex } when ex.GetBaseException() is SocketException { SocketErrorCode: SocketError.ConnectionReset } => PredicateResult.True(),
                     _ => PredicateResult.False()
                 },
                 Delay = RateLimit,

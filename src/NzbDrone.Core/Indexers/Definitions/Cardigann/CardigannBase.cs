@@ -282,7 +282,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
                 [".Config.sitelink"] = SiteLink,
                 [".True"] = "True",
                 [".False"] = null,
-                [".Today.Year"] = DateTime.Today.Year.ToString()
+                [".Today.Year"] = DateTime.Today.AddMonths(-1).Year.ToString()
             };
 
             _logger.Trace("Populating config vars");

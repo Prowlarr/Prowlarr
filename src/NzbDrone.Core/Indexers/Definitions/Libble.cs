@@ -23,6 +23,7 @@ using NzbDrone.Core.Parser.Model;
 
 namespace NzbDrone.Core.Indexers.Definitions;
 
+[Obsolete("Moved to YML for Cardigann")]
 public class Libble : TorrentIndexerBase<LibbleSettings>
 {
     public override string Name => "Libble";

@@ -13,6 +13,7 @@ function createMapStateToProps() {
     (releases, location) => {
       const {
         searchQuery: defaultSearchQuery,
+        searchRequest: defaultSearchRequest,
         searchIndexerIds: defaultIndexerIds,
         searchCategories: defaultCategories,
         searchType: defaultSearchType,
@@ -50,6 +51,7 @@ function createMapStateToProps() {
       return {
         defaultSearchQueryParams,
         defaultSearchQuery,
+        defaultSearchRequest,
         defaultIndexerIds,
         defaultCategories,
         defaultSearchType,

@@ -69,6 +69,7 @@ class SearchFooter extends Component {
       defaultIndexerIds,
       defaultCategories,
       defaultSearchQuery,
+      defaultSearchRequest,
       defaultSearchType,
       searchError
     } = this.props;
@@ -103,8 +104,18 @@ class SearchFooter extends Component {
       newState.searchingReleases = false;
     }
 
+    // The search box of the page header asks for a search while this page is
+    // already open, so there is no mount that would start it
+    const isSearchRequested = defaultSearchRequest !== prevProps.defaultSearchRequest;
+
+    if (isSearchRequested) {
+      newState.searchQuery = defaultSearchQuery;
+      newState.searchOffset = 0;
+      newState.newSearch = true;
+    }
+
     if (!_.isEmpty(newState)) {
-      this.setState(newState);
+      this.setState(newState, isSearchRequested ? this.onSearchPress : undefined);
     }
   }
 
@@ -312,6 +323,7 @@ SearchFooter.propTypes = {
   defaultIndexerIds: PropTypes.arrayOf(PropTypes.number).isRequired,
   defaultCategories: PropTypes.arrayOf(PropTypes.number).isRequired,
   defaultSearchQuery: PropTypes.string.isRequired,
+  defaultSearchRequest: PropTypes.number.isRequired,
   defaultSearchType: PropTypes.string.isRequired,
   defaultSearchLimit: PropTypes.number.isRequired,
   defaultSearchOffset: PropTypes.number.isRequired,

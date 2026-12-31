@@ -41,6 +41,7 @@ export const defaultState = {
   defaults: {
     searchType: 'search',
     searchQuery: '',
+    searchRequest: 0,
     searchIndexerIds: [],
     searchCategories: [],
     searchLimit: 100,

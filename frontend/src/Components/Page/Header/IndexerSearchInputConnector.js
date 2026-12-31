@@ -1,7 +1,6 @@
 import { push } from 'connected-react-router';
 import { connect } from 'react-redux';
 import { createSelector } from 'reselect';
-import { set } from 'Store/Actions/baseActions';
 import { setSearchDefault } from 'Store/Actions/releaseActions';
 import createAllIndexersSelector from 'Store/Selectors/createAllIndexersSelector';
 import createDeepEqualSelector from 'Store/Selectors/createDeepEqualSelector';
@@ -61,9 +60,7 @@ function createMapStateToProps() {
 function createMapDispatchToProps(dispatch, props) {
   return {
     onGoToAddNewMovie(query) {
-      // drop the old results, so the loading indicator shows as for the first search
-      dispatch(set({ section: 'releases', isPopulated: false, items: [] }));
-      dispatch(setSearchDefault({ searchQuery: query, searchRequest: Date.now() }));
+      dispatch(setSearchDefault({ searchQuery: query }));
       dispatch(push(`${window.Prowlarr.urlBase}/search`));
     }
   };

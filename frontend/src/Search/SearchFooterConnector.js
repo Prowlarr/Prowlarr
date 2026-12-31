@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { createSelector } from 'reselect';
+import { set } from 'Store/Actions/baseActions';
 import { setSearchDefault } from 'Store/Actions/releaseActions';
 import parseUrl from 'Utilities/String/parseUrl';
 import SearchFooter from './SearchFooter';
@@ -13,7 +14,6 @@ function createMapStateToProps() {
     (releases, location) => {
       const {
         searchQuery: defaultSearchQuery,
-        searchRequest: defaultSearchRequest,
         searchIndexerIds: defaultIndexerIds,
         searchCategories: defaultCategories,
         searchType: defaultSearchType,
@@ -51,7 +51,6 @@ function createMapStateToProps() {
       return {
         defaultSearchQueryParams,
         defaultSearchQuery,
-        defaultSearchRequest,
         defaultIndexerIds,
         defaultCategories,
         defaultSearchType,
@@ -63,7 +62,9 @@ function createMapStateToProps() {
 }
 
 const mapDispatchToProps = {
-  setSearchDefault
+  setSearchDefault,
+  // drops the results of the previous query, so the loading indicator shows
+  onClearResults: () => set({ section: 'releases', isPopulated: false, items: [] })
 };
 
 class SearchFooterConnector extends Component {

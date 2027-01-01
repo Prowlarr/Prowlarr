@@ -183,7 +183,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
                                     value = defaultValue;
                                 }
 
-                                variables[variablesKey] = ParseFields(value, fieldName, release, fieldModifiers, searchUrlUri);
+                                variables[variablesKey] = ParseFields(value, fieldName, release, fieldModifiers, searchUrlUri, search.Fields);
                             }
                             catch (Exception ex)
                             {
@@ -316,7 +316,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
                                     value = defaultValue;
                                 }
 
-                                variables[variablesKey] = ParseFields(value, fieldName, release, fieldModifiers, searchUrlUri);
+                                variables[variablesKey] = ParseFields(value, fieldName, release, fieldModifiers, searchUrlUri, search.Fields);
                             }
                             catch (Exception ex)
                             {
@@ -439,7 +439,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
             return releases;
         }
 
-        private string ParseFields(string value, string fieldName, TorrentInfo release, List<string> fieldModifiers, Uri searchUrlUri)
+        private string ParseFields(string value, string fieldName, TorrentInfo release, List<string> fieldModifiers, Uri searchUrlUri, KeyValuePairList searchFields)
         {
             switch (fieldName)
             {
@@ -570,30 +570,42 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
                 case "leechers":
                     var leechers = ParseUtil.CoerceLong(value);
                     leechers = leechers < 5000000L ? leechers : 0; // to fix #6558
-                    if (release.Peers == null)
+                    if (!searchFields.ContainsKey("peers"))
                     {
-                        release.Peers = (int)leechers;
-                    }
-                    else
-                    {
-                        release.Peers += (int)leechers;
+                        if (release.Peers == null)
+                        {
+                            release.Peers = (int)leechers;
+                        }
+                        else
+                        {
+                            release.Peers += (int)leechers;
+                        }
                     }
 
                     value = leechers.ToString();
                     break;
                 case "seeders":
                     release.Seeders = ParseUtil.CoerceInt(value);
-                    release.Seeders = release.Seeders < 5000000L ? release.Seeders : 0; // to fix #6558
-                    if (release.Peers == null)
+                    release.Seeders = release.Seeders < 5000000L ? release.Seeders : 0; // to fix Jackett/Jackett#6558
+                    if (!searchFields.ContainsKey("peers"))
                     {
-                        release.Peers = release.Seeders;
-                    }
-                    else
-                    {
-                        release.Peers += release.Seeders;
+                        if (release.Peers == null)
+                        {
+                            release.Peers = release.Seeders;
+                        }
+                        else
+                        {
+                            release.Peers += release.Seeders;
+                        }
                     }
 
                     value = release.Seeders.ToString();
+                    break;
+                case "peers":
+                    var peers = ParseUtil.CoerceLong(value);
+                    peers = peers < 5000000L ? peers : 0; // to fix #6558
+                    release.Peers = (int?)peers;
+                    value = peers.ToString();
                     break;
                 case "date":
                     release.PublishDate = DateTimeUtil.FromUnknown(value);

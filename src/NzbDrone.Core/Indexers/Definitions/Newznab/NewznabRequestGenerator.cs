@@ -56,14 +56,14 @@ namespace NzbDrone.Core.Indexers.Newznab
 
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
             else
             {
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.MovieSearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
 
@@ -98,14 +98,14 @@ namespace NzbDrone.Core.Indexers.Newznab
 
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
             else
             {
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.MusicSearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
 
@@ -165,14 +165,14 @@ namespace NzbDrone.Core.Indexers.Newznab
 
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
             else
             {
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.TvSearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
 
@@ -207,14 +207,14 @@ namespace NzbDrone.Core.Indexers.Newznab
 
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
             else
             {
                 if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.BookSearchAvailable)
                 {
-                    parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                    parameters.Set("q", searchCriteria.SearchTerm);
                 }
             }
 
@@ -234,7 +234,7 @@ namespace NzbDrone.Core.Indexers.Newznab
 
             if (searchCriteria.SearchTerm.IsNotNullOrWhiteSpace() && capabilities.SearchAvailable)
             {
-                parameters.Set("q", NewsnabifyTitle(searchCriteria.SearchTerm));
+                parameters.Set("q", searchCriteria.SearchTerm);
             }
 
             pageableRequests.Add(GetPagedRequests(searchCriteria, capabilities, parameters));
@@ -307,11 +307,6 @@ namespace NzbDrone.Core.Indexers.Newznab
             };
 
             yield return request;
-        }
-
-        private static string NewsnabifyTitle(string title)
-        {
-            return title.Replace("+", "%20");
         }
 
         // Temporary workaround for NNTMux considering season=0 -> null. '00' should work on existing newznab indexers.

@@ -55,6 +55,11 @@ namespace NzbDrone.Core.Applications.Radarr
             var otherRejectBlocklistedTorrentHashesWhileGrabbing = other.Fields.FirstOrDefault(x => x.Name == "rejectBlocklistedTorrentHashesWhileGrabbing")?.Value == null ? null : (bool?)Convert.ToBoolean(other.Fields.FirstOrDefault(x => x.Name == "rejectBlocklistedTorrentHashesWhileGrabbing").Value);
             var rejectBlocklistedTorrentHashesWhileGrabbingCompare = rejectBlocklistedTorrentHashesWhileGrabbing == otherRejectBlocklistedTorrentHashesWhileGrabbing;
 
+            // Only compared when Prowlarr manages the field (i.e. it is part of this payload), so a value set
+            // directly in Radarr doesn't trigger an update while Prowlarr has nothing set
+            var multiLanguages = Fields.FirstOrDefault(x => x.Name == "multiLanguages");
+            var multiLanguagesCompare = multiLanguages == null || ApplicationLanguageMapper.LanguageIdsEqual(multiLanguages.Value, other.Fields.FirstOrDefault(x => x.Name == "multiLanguages")?.Value);
+
             return other.EnableRss == EnableRss &&
                 other.EnableAutomaticSearch == EnableAutomaticSearch &&
                 other.EnableInteractiveSearch == EnableInteractiveSearch &&
@@ -62,7 +67,7 @@ namespace NzbDrone.Core.Applications.Radarr
                 other.Implementation == Implementation &&
                 other.Priority == Priority &&
                 other.Id == Id &&
-                apiKeyCompare && apiPathCompare && baseUrl && cats && minimumSeedersCompare && seedRatioCompare && seedTimeCompare && rejectBlocklistedTorrentHashesWhileGrabbingCompare;
+                apiKeyCompare && apiPathCompare && baseUrl && cats && minimumSeedersCompare && seedRatioCompare && seedTimeCompare && rejectBlocklistedTorrentHashesWhileGrabbingCompare && multiLanguagesCompare;
         }
     }
 }

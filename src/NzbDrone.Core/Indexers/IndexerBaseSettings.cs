@@ -1,5 +1,8 @@
+using System;
+using System.Collections.Generic;
 using FluentValidation;
 using NzbDrone.Core.Annotations;
+using NzbDrone.Core.Languages;
 
 namespace NzbDrone.Core.Indexers
 {
@@ -41,6 +44,9 @@ namespace NzbDrone.Core.Indexers
         [FieldDefinition(4, Type = FieldType.Number, Label = "IndexerSettingsQueryTimeout", Unit = "seconds", HelpText = "IndexerSettingsQueryTimeoutHelpText", Advanced = true)]
         [FieldToken(TokenField.HelpText, "IndexerSettingsQueryTimeout", "defaultTimeoutSeconds", 100)]
         public int? QueryTimeout { get; set; }
+
+        [FieldDefinition(5, Type = FieldType.Select, SelectOptions = typeof(RealLanguageFieldConverter), Label = "IndexerSettingsMultiLanguageRelease", HelpText = "IndexerSettingsMultiLanguageReleaseHelpText")]
+        public IEnumerable<int> MultiLanguages { get; set; } = Array.Empty<int>();
     }
 
     public enum IndexerLimitsUnit

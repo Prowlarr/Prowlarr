@@ -258,6 +258,22 @@ namespace NzbDrone.Core.Applications.Radarr
 
             radarrIndexer.Fields.AddRange(schema.Fields.Where(x => syncFields.Contains(x.Name)));
 
+            var multiLanguagesSchemaField = schema.Fields.FirstOrDefault(x => x.Name == "multiLanguages");
+            var multiLanguages = ApplicationLanguageMapper.MapToApplication((indexer.Settings as IIndexerSettings)?.BaseSettings?.MultiLanguages, multiLanguagesSchemaField?.SelectOptions);
+
+            if (multiLanguages != null)
+            {
+                // Set in Prowlarr: override Radarr's value with IDs taken from this Radarr's own schema.
+                // When null (nothing set, or a Radarr version without the field/options) nothing is sent here:
+                // first add falls back to the schema default above, updates keep Radarr's value.
+                // Note: the schema is cached, so languages added by a Radarr upgrade are picked up once the cache expires.
+                var multiLanguagesField = multiLanguagesSchemaField.Clone();
+                multiLanguagesField.Value = JArray.FromObject(multiLanguages);
+
+                radarrIndexer.Fields.RemoveAll(x => x.Name == "multiLanguages");
+                radarrIndexer.Fields.Add(multiLanguagesField);
+            }
+
             radarrIndexer.Fields.FirstOrDefault(x => x.Name == "baseUrl").Value = $"{Settings.ProwlarrUrl.TrimEnd('/')}/{indexer.Id}/";
             radarrIndexer.Fields.FirstOrDefault(x => x.Name == "apiPath").Value = "/api";
             radarrIndexer.Fields.FirstOrDefault(x => x.Name == "apiKey").Value = _configFileProvider.ApiKey;

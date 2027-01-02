@@ -45,7 +45,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
         public List<string> Links { get; set; }
         public List<string> Legacylinks { get; set; }
         public bool Followredirect { get; set; }
-        public bool TestLinkTorrent { get; set; } = true;
+        public bool Testlinktorrent { get; set; } = true;
         public List<string> Certificates { get; set; }
         public CapabilitiesBlock Caps { get; set; }
         public LoginBlock Login { get; set; }

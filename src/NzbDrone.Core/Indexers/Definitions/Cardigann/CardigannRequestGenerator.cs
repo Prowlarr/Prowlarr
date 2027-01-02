@@ -929,7 +929,7 @@ namespace NzbDrone.Core.Indexers.Definitions.Cardigann
 
                             var torrentLink = ResolvePath(href, link);
 
-                            if (torrentLink.Scheme != "magnet" && _definition.TestLinkTorrent)
+                            if (torrentLink.Scheme != "magnet" && _definition.Testlinktorrent)
                             {
                                 // Test link
                                 var testLinkRequest = new HttpRequestBuilder(torrentLink.ToString())

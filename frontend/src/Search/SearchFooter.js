@@ -81,7 +81,13 @@ class SearchFooter extends Component {
 
     const newState = {};
 
-    if (defaultSearchQuery && defaultSearchQuery !== prevProps.defaultSearchQuery) {
+    // A query set from outside while this page is open, e.g. by the search box
+    // of the page header: there is no mount that would start the search
+    const isNewQuery = !!defaultSearchQuery &&
+      defaultSearchQuery !== prevProps.defaultSearchQuery &&
+      defaultSearchQuery !== this.lastSearchQuery;
+
+    if (isNewQuery) {
       newState.searchQuery = defaultSearchQuery;
       newState.searchOffset = 0;
       newState.newSearch = true;
@@ -104,7 +110,7 @@ class SearchFooter extends Component {
     }
 
     if (!_.isEmpty(newState)) {
-      this.setState(newState);
+      this.setState(newState, isNewQuery ? this.onNewQuery : undefined);
     }
   }
 
@@ -124,6 +130,11 @@ class SearchFooter extends Component {
     this.setState({ isQueryParameterModalOpen: false });
   };
 
+  onNewQuery = () => {
+    this.props.onClearResults();
+    this.onSearchPress();
+  };
+
   onSearchPress = () => {
     const {
       searchLimit,
@@ -133,6 +144,10 @@ class SearchFooter extends Component {
       searchCategories,
       searchType
     } = this.state;
+
+    // keep the last searched query, a query from outside is compared with it
+    this.lastSearchQuery = searchQuery;
+    this.props.onInputChange({ name: 'searchQuery', value: searchQuery });
 
     this.props.onSearchPress(searchQuery, searchIndexerIds, searchCategories, searchType, searchLimit, searchOffset);
 
@@ -321,6 +336,7 @@ SearchFooter.propTypes = {
   isPopulated: PropTypes.bool.isRequired,
   isGrabbing: PropTypes.bool.isRequired,
   onSearchPress: PropTypes.func.isRequired,
+  onClearResults: PropTypes.func.isRequired,
   onBulkGrabPress: PropTypes.func.isRequired,
   hasIndexers: PropTypes.bool.isRequired,
   onInputChange: PropTypes.func.isRequired,
